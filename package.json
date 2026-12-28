@@ -1,0 +1,75 @@
+{
+  "name": "dsh-agy-ui",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness (DSH) 双引擎官方 CLI 条件路由与实时额度控制中心：支持 Gemini / Antigravity (agy) 与 ChatGPT Plus (Codex) 按需独立启停、保留原生 agent-loop。",
+  "license": "MIT",
+  "author": "PTPPPanda",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "antigravity",
+    "agy",
+    "codex",
+    "gemini",
+    "chatgpt"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PTPPPanda/dsh-agy-ui.git"
+  },
+  "homepage": "https://github.com/PTPPPanda/dsh-agy-ui#readme",
+  "bugs": {
+    "url": "https://github.com/PTPPPanda/dsh-agy-ui/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "scripts",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.3.0-rc.5 <0.5.0-0"
+  },
+ "peerDependencies": {
+    "@deepseek-ai/cordis": ">=0.3.0-rc.5 <0.5.0-0",
+    "@deepseek-ai/schemastery": ">=0.3.0-rc.5 <0.5.0-0",
+    "@deepseek-ai/dsh-agent": ">=0.3.0-rc.5 <0.5.0-0",
+    "@deepseek-ai/dsh-scope": ">=0.3.0-rc.5 <0.5.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.3.0-rc.5 <0.5.0-0",
+    "@deepseek-ai/dsh-session": ">=0.3.0-rc.5 <0.5.0-0",
+    "@deepseek-ai/dsh-session-data": ">=0.3.0-rc.5 <0.5.0-0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.3.0-rc.5 <0.5.0-0",
+    "zod": ">=3.22.0 <4.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "agy 模型与 ACP 运行时",
+    "description": "通过本机 agy 的 ACP 标准输入输出协议接管 Agent Runtime：流式回复、思考轨迹与工具调用卡片全部由 agy 进程完成，鉴权与工具执行不经过 DeepSeek Harness。",
+    "detail": "docs/DETAIL.md"
+  }
+}

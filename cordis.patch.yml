@@ -1,0 +1,20 @@
+# dsh-agy-ui bundle patch
+#
+# 作用：
+#   - 保留 DSH 内置 agent-loop 启用状态（绝不设置 agent-loop: disabled: true）。
+#   - 注册 dsh-agy-ui 作为三路模型感知条件路由层：
+#       * 命中 agy / Gemini 模型 → 走本机 agy acp 单循环执行；
+#       * 命中 codex / ChatGPT Plus Codex 模型 → 走本机 codex app-server 单循环执行；
+#       * 其他模型（DeepSeek、MiniMax 等）→ 直接交回 DSH 原生 agent-loop。
+#
+# 一键切回原版 DeepSeek：运行 scripts\restore-original-deepseek.ps1（或 toggle-agy-runtime.cmd），
+# 它会停用 dsh-agy-ui 的条件接管逻辑（routingEnabled: false，不删除插件），强制所有模型走原生 agent-loop。
+- insert:
+    - id: dsh-agy-ui
+      name: 'dsh-agy-ui'
+      config:
+        agyPath: ''
+        codexPath: ''
+        routingEnabled: true
+        autoApprove: true
+        modelsCacheMs: 300000

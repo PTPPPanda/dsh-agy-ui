@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "agy models and ACP runtime",
+    "description": "Drives the Agent Runtime through the local agy process over the standard ACP stdio protocol: streaming replies, thinking traces and tool-call cards all run inside agy, and neither authentication nor tool execution passes through DeepSeek Harness.",
+    "detail": "docs/DETAIL.md"
+  }
+}
