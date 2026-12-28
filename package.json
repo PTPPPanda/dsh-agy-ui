@@ -1,6 +1,6 @@
 {
   "name": "dsh-agy-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "DeepSeek Harness (DSH) 双引擎官方 CLI 条件路由与实时额度控制中心：支持 Gemini / Antigravity (agy) 与 ChatGPT Plus (Codex) 按需独立启停、保留原生 agent-loop。",
   "license": "MIT",
   "author": "PTPPPanda",
