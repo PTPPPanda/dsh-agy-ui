@@ -17,12 +17,28 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Create or update GitHub Release
+      - name: Extract release notes and publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${GITHUB_REF_NAME}"
-          git for-each-ref --format='%(contents)' "refs/tags/${TAG}" > release-notes.md
+
+          TAG="$TAG" node -e '
+            const fs = require("fs");
+            const tag = process.env.TAG;
+            if (fs.existsSync("CHANGELOG.md")) {
+              const lines = fs.readFileSync("CHANGELOG.md", "utf8").split(/\r?\n/);
+              const start = lines.findIndex(l => l.startsWith("## " + tag + " ") || l.trim() === "## " + tag);
+              if (start !== -1) {
+                let end = lines.length;
+                for (let i = start + 1; i < lines.length; i++) {
+                  if (lines[i].startsWith("## ")) { end = i; break; }
+                }
+                const body = lines.slice(start + 1, end).join("\n").trim();
+                if (body) fs.writeFileSync("release-notes.md", body + "\n", "utf8");
+              }
+            }
+          '
 
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release delete "$TAG" --yes
