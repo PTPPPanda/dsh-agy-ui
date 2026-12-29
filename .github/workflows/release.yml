@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          TAG_NOTES="$(git tag -l --format='%(contents)' "$TAG" | sed '/^$/d')"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            if [ -n "$TAG_NOTES" ]; then
+              gh release edit "$TAG" --title "$TAG" --notes "$TAG_NOTES" --latest
+            else
+              gh release edit "$TAG" --title "$TAG" --latest
+            fi
+          else
+            if [ -n "$TAG_NOTES" ]; then
+              gh release create "$TAG" --title "$TAG" --notes "$TAG_NOTES" --generate-notes --latest
+            else
+              gh release create "$TAG" --title "$TAG" --generate-notes --latest
+            fi
+          fi
