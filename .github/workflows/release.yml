@@ -16,23 +16,25 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          fetch-tags: true
 
       - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${GITHUB_REF_NAME}"
-          TAG_NOTES="$(git tag -l --format='%(contents)' "$TAG" | sed '/^$/d')"
+          git fetch --force --tags
+          git for-each-ref --format='%(contents)' "refs/tags/${TAG}" > release-notes.md
 
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            if [ -n "$TAG_NOTES" ]; then
-              gh release edit "$TAG" --title "$TAG" --notes "$TAG_NOTES" --latest
+          if [ -s release-notes.md ]; then
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release edit "$TAG" --title "$TAG" --notes-file release-notes.md --latest
             else
-              gh release edit "$TAG" --title "$TAG" --latest
+              gh release create "$TAG" --title "$TAG" --notes-file release-notes.md --latest
             fi
           else
-            if [ -n "$TAG_NOTES" ]; then
-              gh release create "$TAG" --title "$TAG" --notes "$TAG_NOTES" --generate-notes --latest
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release edit "$TAG" --title "$TAG" --latest
             else
               gh release create "$TAG" --title "$TAG" --generate-notes --latest
             fi
