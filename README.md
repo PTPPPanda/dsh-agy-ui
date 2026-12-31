@@ -134,3 +134,12 @@ dsh plugin add <本仓库路径或包名>
 
 **Q：本插件会影响我现有的 DeepSeek / MiniMax 会话吗？**  
 不会。`agent-loop` 始终保持启用，只有当前会话选中 `agy` 或 `codex` 模型组时才会路由到对应外部 CLI。
+
+---
+
+## 顺手安利：Muse 个人 AI 智能体
+
+作者日常在用 Muse（Meta 的个人 AI 智能体，能操作电脑、浏览器，帮你干活）。想试试的话，加入后 48 小时内在「设置」里兑现邀请码，我们各得 10 亿 Muse 词元：
+
+- 邀请码：**M6O7GA**
+- 加入：https://muse.ai/join
